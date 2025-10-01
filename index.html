@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Joins Complete Tutorial - 52 Slides</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #FDD835 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .presentation {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 50px;
+            min-height: 700px;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #1E88E5;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #FDD835;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #F9A825;
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+        }
+        
+        h3 {
+            color: #0277BD;
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+        
+        pre {
+            background: #263238;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #1E88E5;
+            font-size: 0.9em;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1E88E5 0%, #0277BD 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background: #FFF9C4;
+        }
+        
+        .info-box, .warning-box, .success-box, .highlight-box {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .info-box {
+            background: #E1F5FE;
+            border-color: #1E88E5;
+        }
+        
+        .warning-box {
+            background: #FFF9C4;
+            border-color: #F9A825;
+        }
+        
+        .success-box {
+            background: #E8F5E9;
+            border-color: #66BB6A;
+        }
+        
+        .highlight-box {
+            background: #FFFDE7;
+            border-color: #FDD835;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(90deg, #E1F5FE 0%, #FFF9C4 100%);
+            border-top: 2px solid #1E88E5;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #1E88E5 0%, #0277BD 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #FDD835 0%, #F9A825 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(253, 216, 53, 0.4);
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .slide-counter {
+            color: #0277BD;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 25px;
+            line-height: 1.8;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .join-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1E88E5 0%, #0277BD 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 3px;
+            box-shadow: 0 2px 6px rgba(30, 136, 229, 0.3);
+        }
+        
+        .red-bg { 
+            background: #FFCDD2;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        strong {
+            color: #0277BD;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <h1>SQL Joins: Complete Masterclass</h1>
+            <p class="subtitle">Understanding How to Combine Data from Multiple Tables</p>
+            <div class="info-box">
+                <h3>What You'll Learn Today</h3>
+                <ul>
+                    <li><strong>10 Types of Joins</strong> with real-world examples</li>
+                    <li>Working with <strong>3 interconnected tables</strong></li>
+                    <li>Practical demonstrations on SQLiteOnline</li>
+                    <li>52 comprehensive slides with exercises</li>
+                </ul>
+            </div>
+            <h2>Join Types Covered:</h2>
+            <div style="margin-top: 15px;">
+                <span class="join-badge">INNER JOIN</span>
+                <span class="join-badge">NATURAL JOIN</span>
+                <span class="join-badge">LEFT JOIN</span>
+                <span class="join-badge">RIGHT JOIN</span>
+                <span class="join-badge">FULL OUTER JOIN</span>
+                <span class="join-badge">LEFT EXCLUDING</span>
+                <span class="join-badge">RIGHT EXCLUDING</span>
+                <span class="join-badge">FULL EXCLUDING</span>
+                <span class="join-badge">CROSS JOIN</span>
+                <span class="join-badge">EQUI-JOIN</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <h1>What are SQL Joins?</h1>
+            <h2>Definition</h2>
+            <p style="font-size: 1.1em;">
+                Joins are SQL operations that <strong>combine rows from two or more tables</strong> based on a related column between them.
+            </p>
+            <h2>Why Do We Need Joins?</h2>
+            <ul>
+                <li><strong>Database Normalization:</strong> Data is split into multiple tables to reduce redundancy</li>
+                <li><strong>Relationships Matter:</strong> Real-world entities are connected - employees work in departments</li>
+                <li><strong>Storage Efficiency:</strong> Store each piece of information once, reference many times</li>
+                <li><strong>Meaningful Insights:</strong> Combine related data to answer complex business questions</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Example:</strong> Instead of storing department name with every employee record, store it once in a departments table and link via department ID.
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h1>Our Database Schema</h1>
+            <p class="subtitle">Working with 3 Interconnected Tables</p>
+            <div class="highlight-box">
+                <h3>employees Table</h3>
+                <ul>
+                    <li><strong>emp_id</strong> (PK) - Employee identifier</li>
+                    <li><strong>emp_name</strong> - Employee name</li>
+                    <li><strong>dept_id</strong> (FK) - Links to departments</li>
+                    <li><strong>salary</strong> - Employee salary</li>
+                </ul>
+            </div>
+            <div class="highlight-box">
+                <h3>departments Table</h3>
+                <ul>
+                    <li><strong>dept_id</strong> (PK) - Department identifier</li>
+                    <li><strong>dept_name</strong> - Department name</li>
+                    <li><strong>location</strong> - Office location</li>
+                </ul>
+            </div>
+            <div class="highlight-box">
+                <h3>projects Table</h3>
+                <ul>
+                    <li><strong>project_id</strong> (PK) - Project identifier</li>
+                    <li><strong>project_name</strong> - Project name</li>
+                    <li><strong>emp_id</strong> (FK) - Project manager</li>
+                    <li><strong>budget</strong> - Project budget</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <h1>Creating Tables</h1>
+            <h3>Step 1: Departments</h3>
+            <pre><code>CREATE TABLE departments (
+    dept_id INTEGER PRIMARY KEY,
+    dept_name TEXT NOT NULL,
+    location TEXT
+);</code></pre>
+            <h3>Step 2: Employees</h3>
+            <pre><code>CREATE TABLE employees (
+    emp_id INTEGER PRIMARY KEY,
+    emp_name TEXT NOT NULL,
+    dept_id INTEGER,
+    salary DECIMAL(10,2)
+);</code></pre>
+            <h3>Step 3: Projects</h3>
+            <pre><code>CREATE TABLE projects (
+    project_id INTEGER PRIMARY KEY,
+    project_name TEXT NOT NULL,
+    emp_id INTEGER,
+    budget DECIMAL(12,2)
+);</code></pre>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <h1>Sample Data: Departments</h1>
+            <pre><code>INSERT INTO departments VALUES
+(1, 'IT', 'Nairobi'),
+(2, 'HR', 'Mombasa'),
+(3, 'Sales', 'Kisumu'),
+(4, 'Marketing', 'Nairobi'),
+(5, 'Finance', 'Eldoret');</code></pre>
+            <table>
+                <tr><th>dept_id</th><th>dept_name</th><th>location</th></tr>
+                <tr><td>1</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>2</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>3</td><td>Sales</td><td>Kisumu</td></tr>
+                <tr><td>4</td><td>Marketing</td><td>Nairobi</td></tr>
+                <tr><td>5</td><td>Finance</td><td>Eldoret</td></tr>
+            </table>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <h1>Sample Data: Employees</h1>
+            <pre><code>INSERT INTO employees VALUES
+(101, 'John Kimani', 1, 75000),
+(102, 'Mary Wanjiku', 2, 65000),
+(103, 'Peter Omondi', 1, 80000),
+(104, 'Grace Akinyi', 3, 70000),
+(105, 'David Mutua', NULL, 60000),
+(106, 'Sarah Chebet', 2, 68000),
+(107, 'James Otieno', 6, 72000),
+(108, 'Lucy Njeri', 4, 71000);</code></pre>
+            <table>
+                <tr><th>emp_id</th><th>emp_name</th><th>dept_id</th><th>salary</th></tr>
+                <tr><td>101</td><td>John Kimani</td><td>1</td><td>75000</td></tr>
+                <tr><td>102</td><td>Mary Wanjiku</td><td>2</td><td>65000</td></tr>
+                <tr><td>103</td><td>Peter Omondi</td><td>1</td><td>80000</td></tr>
+                <tr><td>104</td><td>Grace Akinyi</td><td>3</td><td>70000</td></tr>
+                <tr><td>105</td><td>David Mutua</td><td class="red-bg">NULL</td><td>60000</td></tr>
+                <tr><td>106</td><td>Sarah Chebet</td><td>2</td><td>68000</td></tr>
+                <tr><td>107</td><td>James Otieno</td><td class="red-bg">6</td><td>72000</td></tr>
+                <tr><td>108</td><td>Lucy Njeri</td><td>4</td><td>71000</td></tr>
+            </table>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide">
+            <h1>Sample Data: Projects</h1>
+            <pre><code>INSERT INTO projects VALUES
+(201, 'Website Redesign', 101, 500000),
+(202, 'Mobile App Development', 103, 750000),
+(203, 'HR System Upgrade', 102, 300000),
+(204, 'Marketing Campaign', 108, 400000),
+(205, 'Data Analytics Platform', NULL, 600000),
+(206, 'Customer Portal', 109, 450000);</code></pre>
+            <table>
+                <tr><th>project_id</th><th>project_name</th><th>emp_id</th><th>budget</th></tr>
+                <tr><td>201</td><td>Website Redesign</td><td>101</td><td>500000</td></tr>
+                <tr><td>202</td><td>Mobile App Development</td><td>103</td><td>750000</td></tr>
+                <tr><td>203</td><td>HR System Upgrade</td><td>102</td><td>300000</td></tr>
+                <tr><td>204</td><td>Marketing Campaign</td><td>108</td><td>400000</td></tr>
+                <tr><td>205</td><td>Data Analytics Platform</td><td class="red-bg">NULL</td><td>600000</td></tr>
+                <tr><td>206</td><td>Customer Portal</td><td class="red-bg">109</td><td>450000</td></tr>
+            </table>
+        </div>
+
+        <!-- SLIDE 8 -->
+        <div class="slide">
+            <h1>Understanding Our Data</h1>
+            <div class="warning-box">
+                <h3>SQLite Limitation</h3>
+                <p><strong>SQLite does NOT support FULL OUTER JOIN and RIGHT JOIN natively!</strong></p>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>FULL OUTER: Use UNION of LEFT joins</li>
+                    <li>RIGHT JOIN: Swap tables and use LEFT JOIN</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h3>Intentional Data Anomalies (For Learning)</h3>
+                <ul>
+                    <li><strong>Employee 105 (David):</strong> No department (NULL)</li>
+                    <li><strong>Employee 107 (James):</strong> Invalid department (6 - doesn't exist)</li>
+                    <li><strong>Department 5 (Finance):</strong> No employees</li>
+                    <li><strong>Project 205:</strong> No manager (NULL)</li>
+                    <li><strong>Project 206:</strong> Invalid manager (109 - doesn't exist)</li>
+                </ul>
+            </div>
+            <div class="success-box">
+                <h3>Why This Matters</h3>
+                <p>These scenarios help understand how different join types handle missing or invalid data in real-world situations.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 9 -->
+        <div class="slide">
+            <h1>INNER JOIN - Concept</h1>
+            <p class="subtitle">Returns only rows with matches in BOTH tables</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #1E88E5;">●</span>
+                <span style="color: #FDD835;">●</span>
+                <span style="color: #333;">⬤</span> ← Only Overlap
+            </div>
+            <h3>When to Use:</h3>
+            <ul>
+                <li>Only want records with matches in both tables</li>
+                <li>Most common join (90% of use cases)</li>
+                <li>Excludes NULL and non-matching values</li>
+                <li>Clean, reliable results</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Think of it this way:</strong> "Show me only employees WHO HAVE valid departments"
+            </div>
+            <div class="info-box">
+                <p><strong>Result Count:</strong> Will be less than or equal to the smallest table</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide">
+            <h1>INNER JOIN - 2 Tables Example</h1>
+            <pre><code>SELECT e.emp_name, e.salary, d.dept_name, d.location
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id;</code></pre>
+            <h3>Result: 6 rows (out of 8 employees)</h3>
+            <table>
+                <tr><th>emp_name</th><th>salary</th><th>dept_name</th><th>location</th></tr>
+                <tr><td>John Kimani</td><td>75000</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>Mary Wanjiku</td><td>65000</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>Peter Omondi</td><td>80000</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>Grace Akinyi</td><td>70000</td><td>Sales</td><td>Kisumu</td></tr>
+                <tr><td>Sarah Chebet</td><td>68000</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>Lucy Njeri</td><td>71000</td><td>Marketing</td><td>Nairobi</td></tr>
+            </table>
+            <div class="info-box">
+                <strong>Notice:</strong> David (NULL dept) and James (invalid dept 6) are excluded because they don't have matching departments!
+            </div>
+        </div>
+
+        <!-- SLIDE 11 -->
+        <div class="slide">
+            <h1>INNER JOIN - 3 Tables Example</h1>
+            <pre><code>SELECT e.emp_name, d.dept_name, p.project_name, p.budget
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id
+INNER JOIN projects p ON e.emp_id = p.emp_id
+ORDER BY p.budget DESC;</code></pre>
+            <h3>Result: Only 4 rows!</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_name</th><th>project_name</th><th>budget</th></tr>
+                <tr><td>Peter Omondi</td><td>IT</td><td>Mobile App Dev</td><td>750000</td></tr>
+                <tr><td>John Kimani</td><td>IT</td><td>Website Redesign</td><td>500000</td></tr>
+                <tr><td>Lucy Njeri</td><td>Marketing</td><td>Marketing Campaign</td><td>400000</td></tr>
+                <tr><td>Mary Wanjiku</td><td>HR</td><td>HR System Upgrade</td><td>300000</td></tr>
+            </table>
+            <div class="warning-box">
+                <strong>Why only 4 rows?</strong> Only employees with BOTH a valid department AND an assigned project appear in the results. This is the strictest join type!
+            </div>
+        </div>
+
+        <!-- SLIDE 12 -->
+        <div class="slide">
+            <h1>NATURAL JOIN - Concept</h1>
+            <p class="subtitle">Automatically joins on columns with same name</p>
+            <h3>How It Works:</h3>
+            <ul>
+                <li>Scans for columns with <strong>identical names</strong> in both tables</li>
+                <li>Joins on ALL matching column names automatically</li>
+                <li>Removes duplicate columns from results</li>
+                <li>No ON clause needed - it's implicit</li>
+            </ul>
+            <div class="warning-box">
+                <h3>Use with Caution!</h3>
+                <ul>
+                    <li>Less control over join conditions</li>
+                    <li>Can join on unintended columns if names match</li>
+                    <li>Schema changes can break queries unexpectedly</li>
+                    <li>Not recommended for production code</li>
+                    <li>Good for quick prototyping only</li>
+                </ul>
+            </div>
+            <div class="highlight-box">
+                <strong>Best Practice:</strong> Use explicit INNER JOIN with ON clause for production queries to maintain control and clarity.
+            </div>
+        </div>
+
+        <!-- SLIDE 13 -->
+        <div class="slide">
+            <h1>NATURAL JOIN - Example</h1>
+            <pre><code>SELECT *
+FROM employees
+NATURAL JOIN departments;</code></pre>
+            <p>Automatically joins on <code>dept_id</code> (the common column name)</p>
+            <h3>Result:</h3>
+            <table>
+                <tr><th>dept_id</th><th>emp_id</th><th>emp_name</th><th>salary</th><th>dept_name</th><th>location</th></tr>
+                <tr><td>1</td><td>101</td><td>John Kimani</td><td>75000</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>1</td><td>103</td><td>Peter Omondi</td><td>80000</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>2</td><td>102</td><td>Mary Wanjiku</td><td>65000</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>2</td><td>106</td><td>Sarah Chebet</td><td>68000</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>3</td><td>104</td><td>Grace Akinyi</td><td>70000</td><td>Sales</td><td>Kisumu</td></tr>
+                <tr><td>4</td><td>108</td><td>Lucy Njeri</td><td>71000</td><td>Marketing</td><td>Nairobi</td></tr>
+            </table>
+            <div class="info-box">
+                <p>Notice: dept_id appears only once (not duplicated) and behaves like an INNER JOIN</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 14 -->
+        <div class="slide">
+            <h1>LEFT (OUTER) JOIN - Concept</h1>
+            <p class="subtitle">ALL rows from left table + matching rows from right</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #1E88E5;">●●●</span>
+                <span style="color: #FDD835;">●</span>
+                ← All of Left
+            </div>
+            <h3>When to Use:</h3>
+            <ul>
+                <li>Need ALL records from first (left) table</li>
+                <li>Even if there's no match in second (right) table</li>
+                <li>Perfect for finding "orphaned" records</li>
+                <li>Right table columns show NULL for non-matching rows</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Think of it this way:</strong> "Show ALL employees, including those without departments"
+            </div>
+            <div class="success-box">
+                <p><strong>Use Case:</strong> Finding data quality issues, incomplete records, or generating reports that must include all primary records.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 15 -->
+        <div class="slide">
+            <h1>LEFT JOIN - Example</h1>
+            <pre><code>SELECT e.emp_name, e.dept_id, d.dept_name, d.location
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+ORDER BY e.emp_id;</code></pre>
+            <h3>Result: All 8 employees included</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_id</th><th>dept_name</th><th>location</th></tr>
+                <tr><td>John Kimani</td><td>1</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>Mary Wanjiku</td><td>2</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>Peter Omondi</td><td>1</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>Grace Akinyi</td><td>3</td><td>Sales</td><td>Kisumu</td></tr>
+                <tr><td>David Mutua</td><td>NULL</td><td class="red-bg">NULL</td><td class="red-bg">NULL</td></tr>
+                <tr><td>Sarah Chebet</td><td>2</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>James Otieno</td><td>6</td><td class="red-bg">NULL</td><td class="red-bg">NULL</td></tr>
+                <tr><td>Lucy Njeri</td><td>4</td><td>Marketing</td><td>Nairobi</td></tr>
+            </table>
+            <div class="success-box"><strong>Perfect!</strong> All 8 employees shown. Department columns are NULL where there's no match.</div>
+        </div>
+
+        <!-- SLIDE 16 -->
+        <div class="slide">
+            <h1>LEFT JOIN - 3 Tables Example</h1>
+            <pre><code>SELECT e.emp_name, d.dept_name, p.project_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+LEFT JOIN projects p ON e.emp_id = p.emp_id
+ORDER BY e.emp_id;</code></pre>
+            <h3>Result: All 8 employees with their details</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_name</th><th>project_name</th></tr>
+                <tr><td>John Kimani</td><td>IT</td><td>Website Redesign</td></tr>
+                <tr><td>Mary Wanjiku</td><td>HR</td><td>HR System Upgrade</td></tr>
+                <tr><td>Peter Omondi</td><td>IT</td><td>Mobile App Dev</td></tr>
+                <tr><td>Grace Akinyi</td><td>Sales</td><td class="red-bg">NULL</td></tr>
+                <tr><td>David Mutua</td><td class="red-bg">NULL</td><td class="red-bg">NULL</td></tr>
+                <tr><td>Sarah Chebet</td><td>HR</td><td class="red-bg">NULL</td></tr>
+                <tr><td>James Otieno</td><td class="red-bg">NULL</td><td class="red-bg">NULL</td></tr>
+                <tr><td>Lucy Njeri</td><td>Marketing</td><td>Marketing Campaign</td></tr>
+            </table>
+            <div class="info-box">
+                <p><strong>Analysis:</strong> 4 employees have projects, 4 don't. 2 employees lack valid departments.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 17 -->
+        <div class="slide">
+            <h1>RIGHT (OUTER) JOIN - Concept</h1>
+            <p class="subtitle">ALL rows from right table + matching rows from left</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #1E88E5;">●</span>
+                <span style="color: #FDD835;">●●●</span>
+                ← All of Right
+            </div>
+            <div class="warning-box">
+                <h3>SQLite Limitation</h3>
+                <p><strong>SQLite does NOT support RIGHT JOIN natively!</strong></p>
+                <p><strong>Solution:</strong> Swap tables and use LEFT JOIN instead</p>
+            </div>
+            <h3>Workaround Technique:</h3>
+            <pre><code>-- Instead of: employees RIGHT JOIN departments
+-- Use this:   departments LEFT JOIN employees</code></pre>
+            <div class="info-box">
+                <p><strong>Result:</strong> Same output, just swap the table order and use LEFT JOIN</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 18 -->
+        <div class="slide">
+            <h1>RIGHT JOIN - Example (SQLite Workaround)</h1>
+            <pre><code>-- RIGHT JOIN equivalent in SQLite
+SELECT e.emp_name, d.dept_name, d.location
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+ORDER BY d.dept_id;</code></pre>
+            <h3>Result: All 5 departments included</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_name</th><th>location</th></tr>
+                <tr><td>John Kimani</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>Peter Omondi</td><td>IT</td><td>Nairobi</td></tr>
+                <tr><td>Mary Wanjiku</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>Sarah Chebet</td><td>HR</td><td>Mombasa</td></tr>
+                <tr><td>Grace Akinyi</td><td>Sales</td><td>Kisumu</td></tr>
+                <tr><td>Lucy Njeri</td><td>Marketing</td><td>Nairobi</td></tr>
+                <tr><td class="red-bg">NULL</td><td>Finance</td><td>Eldoret</td></tr>
+            </table>
+            <div class="success-box"><strong>All 5 departments shown!</strong> Finance has no employees (NULL in emp_name).</div>
+        </div>
+
+        <!-- SLIDE 19 -->
+        <div class="slide">
+            <h1>FULL OUTER JOIN - Concept</h1>
+            <p class="subtitle">ALL rows from BOTH tables</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #1E88E5;">●●●</span>
+                <span style="color: #FDD835;">●●●</span>
+                ← Everything!
+            </div>
+            <h3>When to Use:</h3>
+            <ul>
+                <li>Complete picture from both tables</li>
+                <li>Identify ALL mismatches from both sides</li>
+                <li>Data audit and reconciliation scenarios</li>
+                <li>Finding all orphaned records at once</li>
+            </ul>
+            <div class="warning-box">
+                <h3>SQLite Limitation</h3>
+                <p><strong>SQLite does NOT support FULL OUTER JOIN!</strong></p>
+                <p><strong>Solution:</strong> Use UNION of two LEFT JOINs</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 20 -->
+        <div class="slide">
+            <h1>FULL OUTER JOIN - Example</h1>
+            <pre><code>-- FULL OUTER JOIN in SQLite using UNION
+SELECT e.emp_name, e.dept_id, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+
+UNION
+
+SELECT e.emp_name, d.dept_id, d.dept_name
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id;</code></pre>
+            <div class="info-box">
+                <h3>What This Shows:</h3>
+                <ul>
+                    <li>All employees (even without departments)</li>
+                    <li>All departments (even without employees)</li>
+                    <li>Complete data relationship picture</li>
+                    <li>Perfect for data quality audits</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 21 -->
+        <div class="slide">
+            <h1>LEFT JOIN EXCLUDING INNER</h1>
+            <p class="subtitle">Only rows from LEFT with NO match in RIGHT</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #1E88E5;">●●●</span>
+                <span style="color: #ccc;">○</span>
+                ← Only Left (no match)
+            </div>
+            <h3>Use Cases:</h3>
+            <ul>
+                <li>Find employees without departments</li>
+                <li>Identify orphaned records</li>
+                <li>Data quality checks</li>
+                <li>Cleanup queries before deletion</li>
+                <li>Finding incomplete data</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Technique:</strong> LEFT JOIN + WHERE right_table.column IS NULL
+            </div>
+        </div>
+
+        <!-- SLIDE 22 -->
+        <div class="slide">
+            <h1>LEFT EXCLUDING - Example</h1>
+            <pre><code>SELECT e.emp_name, e.dept_id, e.salary
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL;</code></pre>
+            <h3>Result: Employees without valid departments</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_id</th><th>salary</th></tr>
+                <tr><td>David Mutua</td><td>NULL</td><td>60000</td></tr>
+                <tr><td>James Otieno</td><td>6</td><td>72000</td></tr>
+            </table>
+            <div class="success-box">
+                <h3>Interpretation:</h3>
+                <ul>
+                    <li><strong>David:</strong> NULL dept_id - not assigned to any department</li>
+                    <li><strong>James:</strong> Invalid dept_id 6 - department doesn't exist</li>
+                    <li><strong>Action Needed:</strong> Assign these employees to valid departments!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 23 -->
+        <div class="slide">
+            <h1>RIGHT JOIN EXCLUDING INNER</h1>
+            <p class="subtitle">Only rows from RIGHT with NO match in LEFT</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #ccc;">○</span>
+                <span style="color: #FDD835;">●●●</span>
+                ← Only Right (no match)
+            </div>
+            <h3>Use Cases:</h3>
+            <ul>
+                <li>Find departments with no employees</li>
+                <li>Identify unused resources</li>
+                <li>Capacity planning analysis</li>
+                <li>Budget allocation decisions</li>
+                <li>Finding empty categories</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>SQLite:</strong> Use departments LEFT JOIN employees + WHERE employees.column IS NULL
+            </div>
+        </div>
+
+        <!-- SLIDE 24 -->
+        <div class="slide">
+            <h1>RIGHT EXCLUDING - Example</h1>
+            <pre><code>-- SQLite: Swap tables + LEFT JOIN + WHERE NULL
+SELECT d.dept_name, d.location
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;</code></pre>
+            <h3>Result: Departments without employees</h3>
+            <table>
+                <tr><th>dept_name</th><th>location</th></tr>
+                <tr><td>Finance</td><td>Eldoret</td></tr>
+            </table>
+            <div class="info-box">
+                <h3>Business Insight:</h3>
+                <p>Finance department in Eldoret has no staff! Management should consider hiring or closing this location.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 25 -->
+        <div class="slide">
+            <h1>FULL OUTER EXCLUDING INNER</h1>
+            <p class="subtitle">Rows with NO match from BOTH tables</p>
+            <div style="text-align: center; margin: 40px 0; font-size: 3em;">
+                <span style="color: #1E88E5;">●●</span>
+                <span style="color: #ccc;">○</span>
+                <span style="color: #FDD835;">●●</span>
+                ← Non-matches only
+            </div>
+            <h3>Purpose:</h3>
+            <ul>
+                <li>Complete mismatch identification</li>
+                <li>Comprehensive data integrity audit</li>
+                <li>Find ALL disconnected records at once</li>
+                <li>Generate cleanup task lists</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Technique:</strong> UNION two excluding queries (LEFT EXCL + RIGHT EXCL)
+            </div>
+        </div>
+
+        <!-- SLIDE 26 -->
+        <div class="slide">
+            <h1>FULL OUTER EXCLUDING - Example</h1>
+            <pre><code>SELECT e.emp_name, e.dept_id, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL
+
+UNION
+
+SELECT NULL, d.dept_id, d.dept_name
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;</code></pre>
+            <h3>Result: All mismatches from both tables</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_id</th><th>dept_name</th></tr>
+                <tr><td>David Mutua</td><td>NULL</td><td>NULL</td></tr>
+                <tr><td>James Otieno</td><td>6</td><td>NULL</td></tr>
+                <tr><td>NULL</td><td>5</td><td>Finance</td></tr>
+            </table>
+            <div class="warning-box"><strong>3 data quality issues need attention!</strong></div>
+        </div>
+
+        <!-- SLIDE 27 -->
+        <div class="slide">
+            <h1>CROSS JOIN - Concept</h1>
+            <p class="subtitle">Cartesian Product - Every row with every row</p>
+            <h3>Warning: Creates HUGE Result Sets!</h3>
+            <div class="warning-box">
+                <p><strong>Formula:</strong> Result Rows = Table A rows × Table B rows</p>
+                <ul>
+                    <li>10 × 10 = <strong>100 rows</strong></li>
+                    <li>100 × 100 = <strong>10,000 rows</strong></li>
+                    <li>1000 × 1000 = <strong>1,000,000 rows!</strong></li>
+                </ul>
+            </div>
+            <h3>When to Use:</h3>
+            <ul>
+                <li>Generate all possible combinations</li>
+                <li>Create test data sets</li>
+                <li>Scheduling scenarios (all time slots × all resources)</li>
+                <li>Product variations (sizes × colors)</li>
+            </ul>
+            <div class="info-box">
+                <strong>Our data:</strong> 8 employees × 5 departments = <strong>40 combinations</strong>
+            </div>
+        </div>
+
+        <!-- SLIDE 28 -->
+        <div class="slide">
+            <h1>CROSS JOIN - Example</h1>
+            <pre><code>SELECT e.emp_name, d.dept_name
+FROM employees e
+CROSS JOIN departments d
+LIMIT 12;</code></pre>
+            <h3>Result (First 12 of 40 rows):</h3>
+            <table>
+                <tr><th>emp_name</th><th>dept_name</th></tr>
+                <tr><td>John Kimani</td><td>IT</td></tr>
+                <tr><td>John Kimani</td><td>HR</td></tr>
+                <tr><td>John Kimani</td><td>Sales</td></tr>
+                <tr><td>John Kimani</td><td>Marketing</td></tr>
+                <tr><td>John Kimani</td><td>Finance</td></tr>
+                <tr><td>Mary Wanjiku</td><td>IT</td></tr>
+                <tr><td>Mary Wanjiku</td><td>HR</td></tr>
+                <tr><td>Mary Wanjiku</td><td>Sales</td></tr>
+                <tr><td>Mary Wanjiku</td><td>Marketing</td></tr>
+                <tr><td>Mary Wanjiku</td><td>Finance</td></tr>
+                <tr><td>Peter Omondi</td><td>IT</td></tr>
+                <tr><td>Peter Omondi</td><td>HR</td></tr>
+            </table>
+        </div>
+
+        <!-- SLIDE 29 -->
+        <div class="slide">
+            <h1>CROSS JOIN - Practical Use</h1>
+            <pre><code>-- All possible employee-project assignments
+SELECT e.emp_name, p.project_name, p.budget
+FROM employees e
+CROSS JOIN projects p
+WHERE e.dept_id IS NOT NULL
+ORDER BY p.budget DESC
+LIMIT 10;</code></pre>
+            <div class="success-box">
+                <h3>Real-World Applications:</h3>
+                <ul>
+                    <li><strong>Resource Planning:</strong> Who can work on which project?</li>
+                    <li><strong>Scheduling:</strong> All possible shift combinations</li>
+                    <li><strong>E-commerce:</strong> All product size/color combinations</li>
+                    <li><strong>Testing:</strong> Generate test case combinations</li>
+                    <li><strong>Reporting:</strong> Create date × product matrices</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 30 -->
+        <div class="slide">
+            <h1>EQUI-JOIN - Concept</h1>
+            <p class="subtitle">A join using the equality operator (=)</p>
+            <h3>Key Points:</h3>
+            <ul>
+                <li>Most common join type in practice</li>
+                <li>Uses <strong>=</strong> operator in join condition</li>
+                <li>INNER JOIN with = is an equi-join</li>
+                <li>NATURAL JOIN is a special case of equi-join</li>
+            </ul>
+            <h3>Modern Syntax (Recommended):</h3>
+            <pre><code>SELECT *
+FROM employees e
+INNER JOIN departments d
+ON e.dept_id = d.dept_id;</code></pre>
+            <h3>Old Syntax (Still Works but Deprecated):</h3>
+            <pre><code>SELECT *
+FROM employees e, departments d
+WHERE e.dept_id = d.dept_id;</code></pre>
+            <div class="highlight-box">
+                <strong>Best Practice:</strong> Always use the modern JOIN syntax for clarity
+            </div>
+        </div>
+
+        <!-- SLIDE 31 -->
+        <div class="slide">
+            <h1>EQUI vs Non-Equi JOIN</h1>
+            <h3>Equi-Join (Using =):</h3>
+            <pre><code>SELECT e.emp_name, d.dept_name
+FROM employees e
+JOIN departments d ON e.dept_id = d.dept_id;</code></pre>
+            <h3>Non-Equi Join (Using >, <, !=, etc):</h3>
+            <pre><code>-- Employees earning more than others in their dept
+SELECT e1.emp_name, e1.salary, e1.dept_id
+FROM employees e1
+JOIN employees e2 ON e1.dept_id = e2.dept_id
+WHERE e1.salary > e2.salary
+ORDER BY e1.dept_id, e1.salary DESC;</code></pre>
+            <div class="highlight-box">
+                <strong>Non-Equi joins</strong> use comparison operators other than = (like >, <, >=, <=, !=, BETWEEN)
+            </div>
+            <div class="info-box">
+                <p><strong>Use Case:</strong> Finding salary ranges, date ranges, hierarchies, comparisons</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 32 -->
+        <div class="slide">
+            <h1>Complex 3-Table Join</h1>
+            <h3>Complete Business View:</h3>
+            <pre><code>SELECT 
+    e.emp_name,
+    d.dept_name,
+    d.location,
+    p.project_name,
+    p.budget,
+    e.salary,
+    CASE 
+        WHEN p.budget > 500000 THEN 'High Value'
+        WHEN p.budget > 300000 THEN 'Medium'
+        ELSE 'Standard'
+    END as project_tier
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id
+INNER JOIN projects p ON e.emp_id = p.emp_id
+ORDER BY p.budget DESC;</code></pre>
+            <div class="info-box">
+                <p><strong>This query:</strong> Combines employee, department, and project data with business logic</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 33 -->
+        <div class="slide">
+            <h1>Join Performance Tips</h1>
+            <div class="success-box">
+                <h3>DO:</h3>
+                <ul>
+                    <li>Index foreign key columns for faster joins</li>
+                    <li>Use INNER JOIN when possible (fastest)</li>
+                    <li>Filter early with WHERE clauses</li>
+                    <li>Select only needed columns, avoid SELECT *</li>
+                    <li>Use meaningful table aliases</li>
+                    <li>Put smallest table first when possible</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <h3>DON'T:</h3>
+                <ul>
+                    <li>Use SELECT * in production code</li>
+                    <li>Create accidental CROSS JOINs (missing ON clause)</li>
+                    <li>Join on unindexed columns</li>
+                    <li>Use OUTER JOIN when INNER JOIN works</li>
+                    <li>Forget table aliases on large queries</li>
+                    <li>Join too many tables unnecessarily</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 34 -->
+        <div class="slide">
+            <h1>Common Join Mistakes</h1>
+            <h3>1. Accidental CROSS JOIN:</h3>
+            <pre><code>-- WRONG - Missing ON clause!
+SELECT * FROM employees, departments;
+-- Creates 8 × 5 = 40 rows instead of intended result!</code></pre>
+            <h3>2. Wrong Join Type:</h3>
+            <pre><code>-- If you need ALL employees, don't use INNER
+SELECT * FROM employees INNER JOIN departments...
+-- Use LEFT JOIN instead</code></pre>
+            <h3>3. Ambiguous Columns:</h3>
+            <pre><code>-- WRONG - Which dept_id?
+SELECT dept_id FROM employees JOIN departments...
+
+-- RIGHT - Always specify table
+SELECT e.dept_id, d.dept_id FROM employees e...</code></pre>
+        </div>
+
+        <!-- SLIDE 35 -->
+        <div class="slide">
+            <h1>Practice Exercise 1</h1>
+            <h3>Basic Joins (5 Questions):</h3>
+            <ol>
+                <li>List all employees with their department names and locations</li>
+                <li>Show all projects with their manager names</li>
+                <li>Find all employees working in Nairobi</li>
+                <li>Count how many employees in each department</li>
+                <li>List employees who are managing projects</li>
+            </ol>
+            <div class="info-box">
+                <strong>Try these on SQLiteOnline!</strong> Create the tables and test your queries.
+            </div>
+        </div>
+
+        <!-- SLIDE 36 -->
+        <div class="slide">
+            <h1>Practice Exercise 2</h1>
+            <h3>Advanced Joins (5 Questions):</h3>
+            <ol start="6">
+                <li>Show all departments with employee count (include departments with 0 employees)</li>
+                <li>Find employees NOT managing any projects</li>
+                <li>List all projects, including those without managers</li>
+                <li>Find total project budget per department</li>
+                <li>Show employees and all projects they could manage (CROSS JOIN)</li>
+            </ol>
+            <div class="highlight-box">
+                <p><strong>Hint:</strong> Questions 6-8 require LEFT JOINs!</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 37 -->
+        <div class="slide">
+            <h1>Practice Exercise 3</h1>
+            <h3>Challenge Questions (5 Questions):</h3>
+            <ol start="11">
+                <li>Create comprehensive report: dept name, employee count, project count, total budget</li>
+                <li>Find pairs of employees in same department</li>
+                <li>List ALL data quality issues in one query</li>
+                <li>Calculate average salary per location</li>
+                <li>Show potential transfer opportunities (employees who could move to departments in same location)</li>
+            </ol>
+            <div class="success-box">
+                <strong>Bonus Challenge:</strong> Create a single query to fix all data issues!
+            </div>
+        </div>
+
+        <!-- SLIDE 38 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 1 (Q1-3)</h1>
+            <pre><code>-- 1. Employees with departments and locations
+SELECT e.emp_name, d.dept_name, d.location
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id;
+
+-- 2. Projects with their managers
+SELECT p.project_name, e.emp_name as manager_name
+FROM projects p
+INNER JOIN employees e ON p.emp_id = e.emp_id;
+
+-- 3. Employees in Nairobi
+SELECT e.emp_name, d.dept_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id
+WHERE d.location = 'Nairobi';</code></pre>
+        </div>
+
+        <!-- SLIDE 39 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 1 (Q4-5)</h1>
+            <pre><code>-- 4. Employee count per department
+SELECT d.dept_name, COUNT(e.emp_id) as employee_count
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+GROUP BY d.dept_name
+ORDER BY employee_count DESC;
+
+-- 5. Employees managing projects
+SELECT DISTINCT e.emp_name, d.dept_name
+FROM employees e
+INNER JOIN projects p ON e.emp_id = p.emp_id
+INNER JOIN departments d ON e.dept_id = d.dept_id
+ORDER BY e.emp_name;</code></pre>
+        </div>
+
+        <!-- SLIDE 40 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 2 (Q6-8)</h1>
+            <pre><code>-- 6. All departments with employee count (including 0)
+SELECT d.dept_name, COUNT(e.emp_id) as employee_count
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+
+-- 7. Employees NOT managing projects
+SELECT e.emp_name, e.salary, d.dept_name
+FROM employees e
+LEFT JOIN projects p ON e.emp_id = p.emp_id
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+WHERE p.project_id IS NULL;
+
+-- 8. All projects with or without managers
+SELECT p.project_name, e.emp_name as manager, p.budget
+FROM projects p
+LEFT JOIN employees e ON p.emp_id = e.emp_id;</code></pre>
+        </div>
+
+        <!-- SLIDE 41 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 2 (Q9-10)</h1>
+            <pre><code>-- 9. Total project budget per department
+SELECT d.dept_name, 
+       COALESCE(SUM(p.budget), 0) as total_budget
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+LEFT JOIN projects p ON e.emp_id = p.emp_id
+GROUP BY d.dept_name
+ORDER BY total_budget DESC;
+
+-- 10. All possible employee-project assignments
+SELECT e.emp_name, p.project_name
+FROM employees e
+CROSS JOIN projects p
+WHERE e.dept_id IS NOT NULL
+ORDER BY e.emp_name, p.project_name;</code></pre>
+        </div>
+
+        <!-- SLIDE 42 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 3 (Q11-12)</h1>
+            <pre><code>-- 11. Complete department report
+SELECT d.dept_name, d.location,
+       COUNT(DISTINCT e.emp_id) as employee_count,
+       COUNT(DISTINCT p.project_id) as project_count,
+       COALESCE(SUM(p.budget), 0) as total_budget
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+LEFT JOIN projects p ON e.emp_id = p.emp_id
+GROUP BY d.dept_name, d.location;
+
+-- 12. Employee pairs in same department
+SELECT e1.emp_name as employee1, 
+       e2.emp_name as employee2, 
+       d.dept_name
+FROM employees e1
+JOIN employees e2 ON e1.dept_id = e2.dept_id 
+    AND e1.emp_id < e2.emp_id
+JOIN departments d ON e1.dept_id = d.dept_id;</code></pre>
+        </div>
+
+        <!-- SLIDE 43 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 3 (Q13)</h1>
+            <pre><code>-- 13. All data quality issues in one query
+SELECT 'Employee without department' as issue_type, 
+       e.emp_name as name, e.dept_id as id
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL
+
+UNION ALL
+
+SELECT 'Department without employees', 
+       d.dept_name, d.dept_id
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL
+
+UNION ALL
+
+SELECT 'Project without manager', 
+       p.project_name, p.emp_id
+FROM projects p
+LEFT JOIN employees e ON p.emp_id = e.emp_id
+WHERE e.emp_id IS NULL;</code></pre>
+        </div>
+
+        <!-- SLIDE 44 -->
+        <div class="slide">
+            <h1>Solutions: Exercise 3 (Q14-15)</h1>
+            <pre><code>-- 14. Average salary per location
+SELECT d.location,
+       COUNT(e.emp_id) as employee_count,
+       ROUND(AVG(e.salary), 2) as avg_salary,
+       MIN(e.salary) as min_salary, 
+       MAX(e.salary) as max_salary
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id
+GROUP BY d.location
+ORDER BY avg_salary DESC;
+
+-- 15. Transfer opportunities (same location)
+SELECT e.emp_name,
+       d1.dept_name as current_dept,
+       d2.dept_name as transfer_option,
+       d1.location
+FROM employees e
+JOIN departments d1 ON e.dept_id = d1.dept_id
+JOIN departments d2 ON d1.location = d2.location 
+    AND d1.dept_id != d2.dept_id;</code></pre>
+        </div>
+
+        <!-- SLIDE 45 -->
+        <div class="slide">
+            <h1>Quick Reference Table</h1>
+            <table>
+                <tr><th>Join Type</th><th>Returns</th><th>Use When</th></tr>
+                <tr><td><strong>INNER</strong></td><td>Only matches</td><td>Need matched data only</td></tr>
+                <tr><td><strong>NATURAL</strong></td><td>Auto-match names</td><td>Quick prototyping</td></tr>
+                <tr><td><strong>LEFT</strong></td><td>All left + matches</td><td>Keep all left records</td></tr>
+                <tr><td><strong>RIGHT</strong></td><td>All right + matches</td><td>Keep all right records</td></tr>
+                <tr><td><strong>FULL OUTER</strong></td><td>All from both</td><td>Complete picture</td></tr>
+                <tr><td><strong>LEFT EXCL</strong></td><td>Left with no match</td><td>Find orphaned left</td></tr>
+                <tr><td><strong>RIGHT EXCL</strong></td><td>Right with no match</td><td>Find orphaned right</td></tr>
+                <tr><td><strong>FULL EXCL</strong></td><td>All with no match</td><td>Find all mismatches</td></tr>
+                <tr><td><strong>CROSS</strong></td><td>All combinations</td><td>Cartesian product</td></tr>
+                <tr><td><strong>EQUI</strong></td><td>Using = operator</td><td>Standard equality</td></tr>
+            </table>
+        </div>
+
+        <!-- SLIDE 46 -->
+        <div class="slide">
+            <h1>SQLite Limitations & Workarounds</h1>
+            <div class="warning-box">
+                <h3>Not Supported:</h3>
+                <ul>
+                    <li><strong>RIGHT JOIN</strong> → Use LEFT JOIN with swapped tables</li>
+                    <li><strong>FULL OUTER JOIN</strong> → Use UNION of two LEFT JOINs</li>
+                </ul>
+            </div>
+            <div class="success-box">
+                <h3>Fully Supported:</h3>
+                <ul>
+                    <li>INNER JOIN</li>
+                    <li>LEFT (OUTER) JOIN</li>
+                    <li>CROSS JOIN</li>
+                    <li>NATURAL JOIN</li>
+                    <li>Self-joins</li>
+                </ul>
+            </div>
+            <h3>Workaround Examples:</h3>
+            <pre><code>-- RIGHT JOIN: A RIGHT JOIN B
+-- Becomes:     B LEFT JOIN A
+
+-- FULL OUTER: A FULL OUTER JOIN B  
+-- Becomes:     (A LEFT JOIN B) UNION (B LEFT JOIN A)</code></pre>
+        </div>
+
+        <!-- SLIDE 47 -->
+        <div class="slide">
+            <h1>Real-World Scenarios</h1>
+            <div class="highlight-box">
+                <h3>Healthcare: Patients & Appointments</h3>
+                <p><strong>INNER JOIN:</strong> Patients with scheduled appointments</p>
+                <p><strong>LEFT JOIN:</strong> All patients (some without appointments)</p>
+                <p><strong>RIGHT EXCL:</strong> Available appointment slots</p>
+            </div>
+            <div class="highlight-box">
+                <h3>E-Commerce: Customers & Orders</h3>
+                <p><strong>INNER JOIN:</strong> Customers who have ordered</p>
+                <p><strong>LEFT EXCL:</strong> Customers who never ordered (marketing targets)</p>
+                <p><strong>CROSS JOIN:</strong> All product-customer combinations for recommendations</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Education: Students & Courses</h3>
+                <p><strong>CROSS JOIN:</strong> All possible enrollments</p>
+                <p><strong>INNER JOIN:</strong> Actual enrolled students</p>
+                <p><strong>RIGHT EXCL:</strong> Courses with no students (may be cancelled)</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 48 -->
+        <div class="slide">
+            <h1>Bonus: Self-Joins</h1>
+            <p class="subtitle">Joining a table to itself!</p>
+            <h3>Use Case: Employee Hierarchy</h3>
+            <pre><code>-- Add manager column to employees
+ALTER TABLE employees ADD COLUMN mgr_id INTEGER;
+
+-- Set some manager relationships
+UPDATE employees SET mgr_id = 101 WHERE emp_id = 103;
+UPDATE employees SET mgr_id = 102 WHERE emp_id = 106;
+
+-- Self-join: Show employee and their manager
+SELECT 
+    e.emp_name as employee,
+    m.emp_name as manager
+FROM employees e
+LEFT JOIN employees m ON e.mgr_id = m.emp_id;</code></pre>
+            <div class="info-box">
+                <strong>Key Point:</strong> Use different aliases (e, m) to distinguish the same table used twice!
+            </div>
+        </div>
+
+        <!-- SLIDE 49 -->
+        <div class="slide">
+            <h1>Best Practices Summary</h1>
+            <div class="success-box">
+                <h3>Always Do:</h3>
+                <ol>
+                    <li>Use meaningful table aliases (e, d, p)</li>
+                    <li>Specify column sources explicitly (e.emp_name)</li>
+                    <li>Index foreign key columns for performance</li>
+                    <li>Test queries with small datasets first</li>
+                    <li>Use INNER JOIN when only matches needed</li>
+                    <li>Comment complex queries for future reference</li>
+                    <li>Use WHERE clauses to filter early</li>
+                </ol>
+            </div>
+            <div class="warning-box">
+                <h3>Never Do:</h3>
+                <ol>
+                    <li>Forget ON clause (creates accidental CROSS JOIN)</li>
+                    <li>Use SELECT * in production code</li>
+                    <li>Create large CROSS JOINs unintentionally</li>
+                    <li>Use OUTER JOIN when INNER is sufficient</li>
+                    <li>Ignore NULL values in join keys</li>
+                    <li>Join without understanding the result size</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- SLIDE 50 -->
+        <div class="slide">
+            <h1>Additional Practice Ideas</h1>
+            <div class="highlight-box">
+                <h3>1. School Database</h3>
+                <p><strong>Tables:</strong> students, courses, enrollments, teachers</p>
+                <p><strong>Practice:</strong> Who's enrolled? Which courses have no students? Teacher workload analysis</p>
+            </div>
+            <div class="highlight-box">
+                <h3>2. Library System</h3>
+                <p><strong>Tables:</strong> books, members, borrowings, authors</p>
+                <p><strong>Practice:</strong> Overdue books, popular books, inactive members, author statistics</p>
+            </div>
+            <div class="highlight-box">
+                <h3>3. Restaurant Orders</h3>
+                <p><strong>Tables:</strong> customers, orders, menu_items, order_details</p>
+                <p><strong>Practice:</strong> Customer preferences, popular items, sales reports, loyalty analysis</p>
+            </div>
+            <div class="info-box">
+                <strong>Challenge:</strong> Create your own database schema for a topic you're interested in and practice all join types!
+            </div>
+        </div>
+
+        <!-- SLIDE 51 -->
+        <div class="slide">
+            <h1>Key Takeaways</h1>
+            <h2>Core Concepts to Remember:</h2>
+            <ol style="font-size: 1.2em; line-height: 2;">
+                <li><strong>INNER JOIN</strong> = Only matches (most common, 90% of use cases)</li>
+                <li><strong>LEFT JOIN</strong> = All from left table + matches from right</li>
+                <li><strong>Excluding joins</strong> = Find orphaned records using WHERE NULL</li>
+                <li><strong>CROSS JOIN</strong> = All combinations (use carefully, creates large results)</li>
+                <li><strong>3+ tables</strong> = Chain joins progressively, one at a time</li>
+            </ol>
+            <div class="success-box" style="margin-top: 30px;">
+                <h3>You Now Know:</h3>
+                <ul>
+                    <li>All 10 join types and when to use them</li>
+                    <li>Working with multiple interconnected tables</li>
+                    <li>SQLite-specific workarounds for limitations</li>
+                    <li>Real-world business applications</li>
+                    <li>Performance optimization best practices</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 52 -->
+        <div class="slide">
+            <h1>Thank You!</h1>
+            <p class="subtitle">Questions & Practice Time</p>
+            <h2>Resources for Continued Learning:</h2>
+            <ul style="font-size: 1.2em; line-height: 2;">
+                <li><strong>SQLiteOnline.com</strong> - Practice all queries instantly in your browser</li>
+                <li><strong>SQLite Documentation</strong> - sqlite.org/lang.html</li>
+                <li><strong>SQL Join Visualizer</strong> - sql-joins.leopard.in.ua</li>
+                <li><strong>DB Browser for SQLite</strong> - Free desktop tool for SQLite</li>
+            </ul>
+            <div class="highlight-box" style="margin-top: 40px;">
+                <h3>Pro Tip for Mastery:</h3>
+                <p style="font-size: 1.1em;">
+                    Practice each join type with your own data. Create tables about topics you're interested in - 
+                    music playlists, sports teams, movie collections, recipe ingredients. The best way to learn SQL is to USE it regularly!
+                </p>
+            </div>
+            <h2 style="text-align: center; margin-top: 50px; color: #1E88E5;">
+                Happy Querying!
+            </h2>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">52</span>
+            </span>
+            <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            window.scrollTo(0, 0);
+        }
+        
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Home') { currentSlide = 1; showSlide(currentSlide); }
+            if (e.key === 'End') { currentSlide = totalSlides; showSlide(currentSlide); }
+        });
+        
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
